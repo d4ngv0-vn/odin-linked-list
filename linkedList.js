@@ -109,6 +109,63 @@ class LinkedList {
         return -1;
     }
 
+    insertAt(index, ...values) {
+        if (index < 0 || index > this.size()) {
+            throw new Error(RangeError);
+        }
+        let i = 0;
+        let curr = this.headNode;
+        let prev = null;
+        while (curr) {
+            if (i == index) {
+                for (let value of values) {
+                    if (prev) {
+                        const node = new Node(value);
+                        node.nextNode = curr;
+                        prev.nextNode = node;
+                        prev = prev.nextNode;
+                    } else {
+                        this.preappend(value);
+                    }
+                }
+                return;
+            }
+            ++i;
+            prev = curr;
+            curr = curr.nextNode;
+        }
+        if (i == index) {
+            for (let value of values) {
+                this.append(value);
+            }
+        }
+    }
+
+    removeAt(index) {
+        if (index < 0 || index >= this.size()) {
+            throw new Error(RangeError);
+        }
+        let i = 0;
+        let prev = null;
+        let curr = this.headNode;
+        while (curr) {
+            if (i == index) {
+                if (curr == this.headNode) {
+                    this.pop();
+                } else if (curr == this.tailNode) {
+                    prev.nextNode = null;
+                    this.tailNode = prev;
+                } else {
+                    prev.nextNode = curr.nextNode;
+                }
+                return;
+            }
+            ++i;
+            prev = curr;
+            curr = curr.nextNode;
+        }
+    }
+
     toString() {
         let str = '';
         let node = this.headNode;
@@ -123,38 +180,5 @@ class LinkedList {
     }
 };
 
-const ll = new LinkedList();
-
-console.log('head:', ll.head());
-console.log('tail:', ll.tail());
-
-
-for (let i = -5; i < 2; ++i) {
-    ll.append(i);
-}
-
-for (let i = 12; i < 20; ++i) {
-    ll.preappend(i);
-}
-
-
-console.log('Head:', ll.head());
-console.log('Tail:', ll.tail());
-
-console.log(ll.toString());
-console.log('Size: ', ll.size());
-
-console.log('At (5): ', ll.at(5));
-console.log('At (10): ', ll.at(10));
-
-console.log('Pop: ', ll.pop());
-console.log(ll.toString());
-console.log('Pop: ', ll.pop());
-console.log(ll.toString());
-
-console.log('Contains (4):', ll.contains(4));
-console.log('Contains (16):', ll.contains(16));
-
-console.log('findIndex (-3):', ll.findIndex(-3));
-console.log('findIndex (35):', ll.findIndex(35));
+export default LinkedList;
 
